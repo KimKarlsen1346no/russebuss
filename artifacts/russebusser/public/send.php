@@ -12,10 +12,10 @@
  * SMTP-innstillinger – fyll inn korrekte verdier her
  * ============================================================
  */
-define('SMTP_HOST',     'smtp.domeneshop.no');
+define('SMTP_HOST',     'send.one.com');
 define('SMTP_PORT',     587);
 define('SMTP_USERNAME', 'post@russebusser.no'); // Oppdater om brukernavn er annerledes
-define('SMTP_PASSWORD', 'DIN_SMTP_PASSORD_HER'); // Sett inn ditt faktiske passord
+define('SMTP_PASSWORD', 'DIN_SMTP_PASSORD_HER'); // Sett inn ditt faktiske passord etter opplasting
 define('MAIL_FROM',     'post@russebusser.no');
 define('MAIL_TO',       'post@russebusser.no');
 define('MAIL_SUBJECT',  'Ny forespørsel fra Russebusser.no');
