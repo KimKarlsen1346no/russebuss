@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const features = [
   { icon: Bus, text: "Busser fra ca. 12–18 meter" },
-  { icon: Users, text: "Vanlige og sidestilte seter + lounge" },
+  { icon: Users, text: "Vanlige seterader, seter vendt mot hverandre og lounge bakerst" },
   { icon: Music, text: "Lyd og lys" },
   { icon: Paintbrush, text: "Mulighet for dekor/folie etter godkjenning" },
   { icon: ShieldCheck, text: "Sjåfør for hele russeperioden eller enkeltoppdrag" },
