@@ -54,6 +54,8 @@ const formSchema = z.object({
 
 export default function RequestForm() {
   const [isSuccess, setIsSuccess] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -78,10 +80,34 @@ export default function RequestForm() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // TODO: Connect to email/SMTP here
-    console.log("Form values:", values);
-    setIsSuccess(true);
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    const formData = new FormData();
+    Object.entries(values).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) {
+        formData.append(key, String(value));
+      }
+    });
+
+    try {
+      const response = await fetch("/send.php", {
+        method: "POST",
+        body: formData,
+      });
+      const result = await response.json();
+      if (result.success) {
+        setIsSuccess(true);
+        form.reset();
+      } else {
+        setSubmitError(result.message ?? "Noe gikk galt. Prøv igjen eller kontakt oss direkte.");
+      }
+    } catch {
+      setSubmitError("Noe gikk galt. Prøv igjen eller kontakt oss direkte på post@russebusser.no");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
