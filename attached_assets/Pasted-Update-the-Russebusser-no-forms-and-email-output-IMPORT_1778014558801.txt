@@ -1,0 +1,148 @@
+Update the Russebusser.no forms and email output.
+
+IMPORTANT BUG FIX:
+The email subject currently says:
+Ny forespørsel fra Russebusser.no
+
+That is wrong.
+
+The subject must dynamically use the submitted form values:
+Ny forespørsel fra [submitted name] ([submitted email])
+
+Example only:
+If the user enters name "Ola Nordmann" and email "ola@example.no", the subject should become:
+Ny forespørsel fra Ola Nordmann (ola@example.no)
+
+Do not hardcode any example name or email.
+Use the actual submitted name and email from the form data.
+
+Fix the PHP string interpolation/concatenation in send.php.
+
+DATE FORMAT:
+All dates shown in emails must be Norwegian format:
+DD/MM/YYYY
+
+The form may use HTML date input internally, but before sending email, convert:
+2026-09-18
+to:
+18/09/2026
+
+Apply this to all date fields:
+- Hentedato
+- Returdato
+- Fra dato
+- Til dato
+
+FORM UX:
+For date fields, use a date picker/calendar if possible. HTML input type="date" is OK.
+For time fields, keep it simple and mobile-friendly. User may type manually or use input type="time".
+
+COMMENT FIELD HELP TEXT:
+For the one-day/event form, update helper text under comments to:
+"Her kan dere skrive ekstra informasjon dere ønsker å gi oss, for eksempel flere stoppesteder, spesielle ønsker, krav til utstyr eller annen praktisk informasjon."
+
+ONE-DAY / EVENT FORM:
+Make it clear that the existing main inquiry form is for dagsleie / enkelttur / arrangement.
+
+Add text above the existing form:
+"Dette skjemaet gjelder dagsleie, enkeltturer og arrangementer. Skal dere leie russebuss for hele russetiden, bruk skjemaet for russetid."
+
+Add a button/link:
+"Skjema for russetiden"
+Link to: /russetid
+
+NEW PAGE:
+Create a new page:
+/ russetid
+Route: /russetid
+
+This page should use the same design style as the main site:
+- dark premium design
+- same header/footer
+- same brand
+- same social links
+- strong CTA
+- mobile friendly
+
+Page title:
+"Leie eller kjøpe russebuss for russetiden"
+
+Intro text:
+"Skal dere ha russebuss for hele russetiden? Fyll ut skjemaet under, så tar vi kontakt og ser på muligheter for leie, kjøp, sjåfør, lyd, lys og tilpasninger."
+
+FORM FOR RUSSETID:
+Create a separate form with these fields:
+
+- Navn på kontaktperson *
+- E-post *
+- Telefonnummer *
+- Hvor mange er dere? *
+- Leie eller kjøpe buss? *
+  Options:
+  - Leie
+  - Kjøpe
+  - Usikker
+- Hvis leie: Fra dato
+- Hvis leie: Til dato
+- Har dere egen sjåfør, eller ønsker dere at vi skal skaffe en? *
+  Options:
+  - Vi har egen sjåfør
+  - Vi ønsker sjåfør
+  - Usikker
+- Hva ønsker dere inkludert av lyd/lys?
+  Free text field
+- Skal dere på landstreff?
+  Options:
+  - Ja
+  - Nei
+  - Usikker
+- Hvis ja, hvilket landstreff?
+  Free text field
+- Noe mer dere vil at vi skal vite?
+  Textarea
+
+Add anti-spam question here too:
+Hva er 3 + 7?
+
+EMAIL:
+The /russetid form should also submit to send.php or a new PHP endpoint if cleaner.
+
+Email subject:
+"Ny forespørsel om russebuss for russetiden fra [navn] ([epost])"
+
+Send to same recipient as current form.
+
+Make the email body clearly separate this from dagsleie:
+"RUSSEBUSSER.NO – FORESPØRSEL FOR RUSSETIDEN"
+
+Include all fields clearly.
+
+NAVIGATION:
+Add "Russetid" to the top navigation.
+Keep "Forespørsel" for the one-day/event form.
+
+Do not break the existing form.
+Do not change the overall design.
+Do not add database, login, admin panel, CRM or unnecessary complexity.
+
+Improve all date fields for Norwegian users.
+
+Requirements:
+1. Use a proper Norwegian-friendly date picker for all date fields.
+2. The user should see/select dates in Norwegian format:
+   DD/MM/YYYY
+3. Calendar UI should feel natural for Norway:
+   - Monday as first day of week
+   - Norwegian locale if supported
+   - Norwegian placeholder: dd/mm/åååå
+4. Use a lightweight solution such as flatpickr if needed.
+5. Do not use a heavy date library unless necessary.
+6. Internally it is OK to store/submit dates as YYYY-MM-DD if needed.
+7. In all emails, dates must always be shown as DD/MM/YYYY.
+8. Apply to:
+   - Hentedato
+   - Returdato
+   - Fra dato
+   - Til dato
+9. Keep the design consistent with the existing dark premium style.
+10. Do not change other form fields or layout unnecessarily.

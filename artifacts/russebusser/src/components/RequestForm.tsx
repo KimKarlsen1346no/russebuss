@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -22,7 +23,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 
 const formSchema = z.object({
   typeHenvendelse: z.enum(["Forespørsel", "Booking"], {
@@ -85,6 +87,7 @@ export default function RequestForm() {
     setSubmitError(null);
 
     const formData = new FormData();
+    formData.append("formType", "dagsleie");
     Object.entries(values).forEach(([key, value]) => {
       if (value !== undefined && value !== null) {
         formData.append(key, String(value));
@@ -113,14 +116,29 @@ export default function RequestForm() {
   return (
     <section id="foresporsel" className="py-24 bg-card border-y border-border">
       <div className="container mx-auto px-4 md:px-6 max-w-4xl">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10">
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
             Send forespørsel
           </h2>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-lg text-muted-foreground mb-6">
             Fyll ut skjemaet under, så tar vi kontakt med deg så raskt som mulig.
             Påkrevde felt er merket med *.
           </p>
+
+          {/* Clarifying text + link to russetid */}
+          <div className="inline-block rounded-2xl border border-primary/30 bg-primary/5 px-6 py-5 text-left max-w-2xl">
+            <p className="text-sm text-muted-foreground mb-3">
+              Dette skjemaet gjelder dagsleie, enkeltturer og arrangementer.
+              Skal dere leie russebuss for hele russetiden, bruk skjemaet for russetid.
+            </p>
+            <Link
+              href="/russetid"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary/80 transition-colors"
+            >
+              Skjema for russetiden
+              <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
 
         {isSuccess ? (
@@ -411,7 +429,6 @@ export default function RequestForm() {
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="Russetid">Russetid</SelectItem>
                             <SelectItem value="Fest">Fest</SelectItem>
                             <SelectItem value="Firmafest">Firmafest</SelectItem>
                             <SelectItem value="Utdrikningslag">Utdrikningslag</SelectItem>
@@ -479,11 +496,16 @@ export default function RequestForm() {
                       <FormLabel>Kommentarer / ekstra informasjon</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Skriv inn eventuelle andre opplysninger her..."
+                          placeholder="Her kan dere skrive ekstra informasjon dere ønsker å gi oss, for eksempel flere stoppesteder, spesielle ønsker, krav til utstyr eller annen praktisk informasjon."
                           className="min-h-[120px]"
                           {...field}
                         />
                       </FormControl>
+                      <FormDescription className="text-muted-foreground/70 text-xs">
+                        Her kan dere skrive ekstra informasjon dere ønsker å gi oss, for eksempel
+                        flere stoppesteder, spesielle ønsker, krav til utstyr eller annen praktisk
+                        informasjon.
+                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}

@@ -1,15 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { SiFacebook, SiInstagram } from "react-icons/si";
-
-const navLinks = [
-  { name: "Hjem", href: "#" },
-  { name: "Tjenester", href: "#tjenester" },
-  { name: "Busser", href: "#busser" },
-  { name: "Referanser", href: "#referanser" },
-  { name: "Forespørsel", href: "#foresporsel" },
-  { name: "Kontakt", href: "#kontakt" },
-];
+import { Link, useLocation } from "wouter";
 
 const socialLinks = [
   {
@@ -29,11 +21,22 @@ const socialLinks = [
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [location] = useLocation();
+
+  const isRussetid = location === "/russetid";
+
+  const navLinks = [
+    { name: "Hjem",        href: isRussetid ? "/" : "#",                isRoute: isRussetid },
+    { name: "Tjenester",   href: isRussetid ? "/#tjenester" : "#tjenester",  isRoute: false },
+    { name: "Busser",      href: isRussetid ? "/#busser" : "#busser",        isRoute: false },
+    { name: "Referanser",  href: isRussetid ? "/#referanser" : "#referanser", isRoute: false },
+    { name: "Forespørsel", href: isRussetid ? "/#foresporsel" : "#foresporsel", isRoute: false },
+    { name: "Russetid",    href: "/russetid",                                isRoute: true },
+    { name: "Kontakt",     href: isRussetid ? "/#kontakt" : "#kontakt",      isRoute: false },
+  ];
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -47,26 +50,43 @@ export default function Header() {
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        <a href="#" className="flex flex-col">
+        <Link
+          href="/"
+          className="flex flex-col"
+        >
           <span className="text-2xl font-bold tracking-tight text-white leading-none">
             Russebusser.no
           </span>
           <span className="text-xs text-primary font-medium tracking-widest uppercase mt-1">
             Utleie av russebusser
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-sm font-medium text-foreground/80 hover:text-white transition-colors"
-            >
-              {link.name}
-            </a>
-          ))}
+        <nav className="hidden md:flex items-center gap-6">
+          {navLinks.map((link) =>
+            link.isRoute ? (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`text-sm font-medium transition-colors ${
+                  location === link.href
+                    ? "text-primary"
+                    : "text-foreground/80 hover:text-white"
+                }`}
+              >
+                {link.name}
+              </Link>
+            ) : (
+              <a
+                key={link.name}
+                href={link.href}
+                className="text-sm font-medium text-foreground/80 hover:text-white transition-colors"
+              >
+                {link.name}
+              </a>
+            )
+          )}
 
           {/* Desktop social icons */}
           <div className="flex items-center gap-3 border-l border-white/15 pl-6">
@@ -100,16 +120,31 @@ export default function Header() {
       {/* Mobile Nav */}
       {mobileMenuOpen && (
         <div className="md:hidden absolute top-full left-0 right-0 bg-background border-b border-border shadow-2xl p-4 flex flex-col gap-4">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-lg font-medium p-2 text-foreground hover:text-primary transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) =>
+            link.isRoute ? (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`text-lg font-medium p-2 transition-colors ${
+                  location === link.href
+                    ? "text-primary"
+                    : "text-foreground hover:text-primary"
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {link.name}
+              </Link>
+            ) : (
+              <a
+                key={link.name}
+                href={link.href}
+                className="text-lg font-medium p-2 text-foreground hover:text-primary transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {link.name}
+              </a>
+            )
+          )}
 
           {/* Mobile social icons */}
           <div className="flex items-center gap-5 pt-2 border-t border-border px-2">
