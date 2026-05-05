@@ -503,13 +503,20 @@ export default function RequestForm() {
                   )}
                 />
 
+                {submitError && (
+                  <div className="rounded-xl border border-red-500/30 bg-red-950/20 px-4 py-3 text-red-400 text-sm">
+                    {submitError}
+                  </div>
+                )}
+
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full bg-accent text-accent-foreground hover:bg-accent/90 h-14 text-lg font-bold rounded-xl mt-4"
+                  disabled={isSubmitting}
+                  className="w-full bg-accent text-accent-foreground hover:bg-accent/90 h-14 text-lg font-bold rounded-xl mt-4 disabled:opacity-60"
                   data-testid="btn-submit-request"
                 >
-                  Send forespørsel
+                  {isSubmitting ? "Sender..." : "Send forespørsel"}
                 </Button>
               </div>
             </form>
