@@ -1,0 +1,210 @@
+Build a modern static one-page website for Russebusser.no.
+
+The site should be in Norwegian and replace the old Russebusser.no website. I will attach screenshots from the current Russebusser.no site and competitor Proffbuss.no, plus original bus images.
+
+Goal:
+Create a modern, premium-looking landing page for renting russebuses and event buses in Norway. The site should be simple, fast, mobile-friendly and focused on getting inquiries through a contact/request form.
+
+Important:
+- This should be a static website.
+- No login, no admin panel, no database unless strictly needed.
+- Use HTML/CSS/JS or a simple React/Vite setup.
+- The design should feel inspired by Proffbuss.no: dark, modern, large hero image, strong visual bus cards, premium look.
+- Do NOT copy Proffbuss. Use Russebusser.no branding and content.
+- Use the attached Russebusser.no screenshots to preserve relevant content, services and form fields.
+- Use the attached bus photos as real images throughout the site.
+
+Brand/style:
+- Dark premium background: black / very dark navy.
+- Accent color: strong blue, optionally with gold/yellow CTA accents.
+- Large fullscreen hero with bus image and dark overlay.
+- Big clear headline.
+- Rounded cards.
+- Strong call-to-action buttons.
+- Clean typography.
+- Mobile-first responsive design.
+
+Suggested page structure:
+
+1. Header
+- Logo/text: Russebusser.no
+- Subtitle: Utleie av russebusser
+- Navigation anchors:
+  - Hjem
+  - Tjenester
+  - Busser
+  - Referanser
+  - Forespørsel
+  - Kontakt
+
+2. Hero section
+Use a strong bus/interior image as background.
+Headline:
+"Lei russebuss til russ, fest og arrangement"
+
+Subheadline:
+"Skreddersydde busser med sjåfør, lyd, lys og lounge – klare for både russetid og enkeltarrangementer."
+
+CTA buttons:
+- "Send forespørsel"
+- "Se hva vi tilbyr"
+
+3. Intro / trust section
+Text based on the old site:
+"Russebusser tilbyr utleie av russebusser til russ i hele landet. Ønsker du bare buss, buss med sjåfør eller buss til et enkelt arrangement, kan vi hjelpe deg."
+
+Mention:
+- Busser fra ca. 12–18 meter
+- Vanlige og sidestilte seter
+- Lounge
+- Lyd og lys
+- Mulighet for dekor/folie etter godkjenning
+- Sjåfør kan formidles for hele russeperioden eller enkeltoppdrag
+
+4. Services / what we offer
+Create cards for:
+- Russebuss til russetiden
+- Buss til fest og arrangement
+- Bygging/tilpasning av buss
+- Transport med sjåfør
+- Dekor, folie og tagging
+- Lyd, lys og teknisk utstyr
+
+5. Feature grid
+Use icons and short texts:
+- Masse sitteplasser med lounge
+- Lydanlegg
+- TV-skjermer
+- Aux / mobiltilkobling
+- Lys
+- Dansegulv
+- Sikker sjåfør
+- Røykmaskin/diskolys etter avtale
+
+6. Gallery / bus cards
+Use attached images.
+Create modern image cards with overlay text:
+- Russebuss
+- Eventbuss
+- Interiør
+- Lounge
+- Lyd og lys
+- Dekor
+
+7. Pricing / how prices work
+Do not show fixed prices.
+Explain:
+"Pris beregnes ut fra behov, kjørelengde, ønsket periode, sjåfør, utstyr og eventuell tilpasning."
+
+Include points:
+- Sjåfør, kost og losji ved lengre turer
+- Lagring av buss
+- EU-kontroll og forsikring
+- Kjøretider og hviletidsbestemmelser
+- Kilometer og antall dager
+- Utleieperiode, for eksempel rundt 20. april til 17. mai
+- Ekstra timer kan komme i tillegg etter avtale
+
+8. References section
+Use references from the old site, but display them cleaner, not as one long boring list.
+Show selected references in columns/cards:
+- Bangbuss 2006 Valler
+- Sesamstasjon 2007
+- DVNO 2008
+- Save the wave 2009
+- Pokerfjes 2009
+- Psykadelic 2010
+- Hair 2011 Asker
+- Turbo 2012 Asker
+- La santé 2013 Nydalen Oslo
+- TADS Crazy Kengeru 2014
+- Camelot 2014 Lillestrøm
+- HolySmoke 2015 Sandvika
+- Magenta 2015 Horten
+- Coney Island 2016 Bærum
+- Zouk 2017 Bærum
+- Catch my drift 2018 Bærum
+- New Decade 2019 Bærum
+- Området 2021
+- Toppetasjen 2022
+- RullFire 2023
+- Buss ledig foreløpig 2027
+
+9. Request form
+Create a modern form based on the screenshots.
+
+Intro text:
+"Fyll ut skjemaet under, så tar vi kontakt med deg så raskt som mulig. Påkrevde felt er merket med *."
+
+Fields:
+- Type henvendelse: Forespørsel / Booking
+- Navn *
+- E-post *
+- Telefonnummer *
+- Hentedato *
+- Klokkeslett for henting *
+- Henteadresse *
+- Postnummer *
+- By/sted *
+- Returdato
+- Returtid
+- Leveringsadresse
+- Postnummer retur
+- By/sted retur
+- Antall personer
+- Hva gjelder forespørselen?
+  Options:
+  - Russetid
+  - Fest
+  - Firmafest
+  - Utdrikningslag
+  - Skoleball
+  - Festival/konsert
+  - Annet
+- Ønsker dere sjåfør?
+  Options:
+  - Ja
+  - Nei
+  - Usikker
+- Kommentarer / ekstra informasjon
+- Simple anti-spam field:
+- Spørsmål for å hindre spam. For eksempel: Hva er 3 + 7?
+
+Submit button:
+"Send forespørsel"
+
+Form behavior:
+- For now, make the form ready to connect to email.
+- Add clear TODO comments where email integration should be added.
+- If using a backend, create a simple endpoint that logs/submits form data and can later be connected to SMTP.
+- Show success message after submit:
+"Takk! Forespørselen er sendt. Vi tar kontakt så raskt som mulig."
+
+10. Contact section / footer
+Include:
+- Russebusser.no
+- Utleie av russebusser
+- Contact CTA: "Send oss en forespørsel"
+- Footer with copyright
+- Add placeholder for email/phone if not provided.
+
+Technical requirements:
+- Fully responsive for mobile, tablet and desktop.
+- Optimized images with object-fit and dark overlays.
+- Smooth scrolling anchor links.
+- Sticky or semi-sticky header.
+- Good SEO:
+  - title: Russebusser.no – Utleie av russebuss og festbuss
+  - meta description about renting russebusser, event buses, buses with driver, sound and lights.
+- Accessibility:
+  - good contrast
+  - labels on all form fields
+  - keyboard-friendly navigation
+- Keep code clean and easy to edit.
+
+Contact info: 
+Telefon: +47 91170906
+Email: info@russebusser.no
+Facebook: https://www.facebook.com/russebusser.no 
+
+Do not include unnecessary complexity. This should feel like a professional static landing page with a strong inquiry form.

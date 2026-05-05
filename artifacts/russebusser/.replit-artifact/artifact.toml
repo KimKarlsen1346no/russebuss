@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Russebusser.no"
+version = "1.0.0"
+id = "artifacts/russebusser"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18415
+
+[services.development]
+run = "pnpm --filter @workspace/russebusser run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/russebusser", "run", "build" ]
+publicDir = "artifacts/russebusser/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18415"
+BASE_PATH = "/"
