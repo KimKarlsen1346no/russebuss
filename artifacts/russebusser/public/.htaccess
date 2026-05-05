@@ -1,0 +1,43 @@
+# ── MIME types ──────────────────────────────────────────────────
+# Ensure JS modules are served with the correct type
+AddType text/javascript .js .mjs
+AddType text/css .css
+
+# ── CORS ────────────────────────────────────────────────────────
+# Required so browsers load crossorigin-tagged assets (JS/CSS)
+<IfModule mod_headers.c>
+    <FilesMatch "\.(js|mjs|css|jpg|jpeg|png|gif|svg|webp|woff|woff2|ttf|otf)$">
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+</IfModule>
+
+# ── SPA routing ──────────────────────────────────────────────────
+# Send all non-file requests to index.html (single-page app)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    RewriteRule ^index\.html$ - [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . /index.html [L]
+</IfModule>
+
+# ── Caching ──────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    # index.html must not be cached (so new deployments take effect)
+    <Files "index.html">
+        ExpiresDefault "access plus 0 seconds"
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </Files>
+</IfModule>
+
+# ── Character encoding ───────────────────────────────────────────
+AddDefaultCharset UTF-8
