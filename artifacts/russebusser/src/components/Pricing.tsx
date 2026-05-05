@@ -7,7 +7,7 @@ const pricingPoints = [
   "EU-kontroll og forsikring",
   "Kjøretider og hviletidsbestemmelser",
   "Kilometer og antall dager",
-  "Leieperiode rundt 20. april til 17. mai",
+  "Leieperiode avtales i forhold til ønsket lengde",
   "Ekstra timer kan komme i tillegg etter avtale",
   "Generatorer og strøm 12kw kontinuerlig",
 ];

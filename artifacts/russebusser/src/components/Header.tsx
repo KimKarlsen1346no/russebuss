@@ -30,7 +30,7 @@ export default function Header() {
     { name: "Tjenester",   href: isRussetid ? "/#tjenester" : "#tjenester",  isRoute: false },
     { name: "Busser",      href: isRussetid ? "/#busser" : "#busser",        isRoute: false },
     { name: "Referanser",  href: isRussetid ? "/#referanser" : "#referanser", isRoute: false },
-    { name: "Forespørsel", href: isRussetid ? "/#foresporsel" : "#foresporsel", isRoute: false },
+    { name: "Dagsleie", href: isRussetid ? "/#foresporsel" : "#foresporsel", isRoute: false },
     { name: "Russetid",    href: "/russetid",                                isRoute: true },
     { name: "Kontakt",     href: isRussetid ? "/#kontakt" : "#kontakt",      isRoute: false },
   ];
