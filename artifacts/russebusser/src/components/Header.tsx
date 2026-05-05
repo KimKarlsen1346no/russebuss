@@ -1,7 +1,30 @@
 import { useState, useEffect } from "react";
-import { Link } from "wouter";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { SiFacebook, SiInstagram } from "react-icons/si";
+
+const navLinks = [
+  { name: "Hjem", href: "#" },
+  { name: "Tjenester", href: "#tjenester" },
+  { name: "Busser", href: "#busser" },
+  { name: "Referanser", href: "#referanser" },
+  { name: "Forespørsel", href: "#foresporsel" },
+  { name: "Kontakt", href: "#kontakt" },
+];
+
+const socialLinks = [
+  {
+    href: "https://www.facebook.com/russebusser.no",
+    label: "Besøk oss på Facebook",
+    Icon: SiFacebook,
+    testId: "link-header-facebook",
+  },
+  {
+    href: "https://www.instagram.com/russebusser.no",
+    label: "Besøk oss på Instagram",
+    Icon: SiInstagram,
+    testId: "link-header-instagram",
+  },
+];
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -15,15 +38,6 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: "Hjem", href: "#" },
-    { name: "Tjenester", href: "#tjenester" },
-    { name: "Busser", href: "#busser" },
-    { name: "Referanser", href: "#referanser" },
-    { name: "Forespørsel", href: "#foresporsel" },
-    { name: "Kontakt", href: "#kontakt" },
-  ];
-
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -34,8 +48,12 @@ export default function Header() {
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         <a href="#" className="flex flex-col">
-          <span className="text-2xl font-bold tracking-tight text-white leading-none">Russebusser.no</span>
-          <span className="text-xs text-primary font-medium tracking-widest uppercase mt-1">Utleie av russebusser</span>
+          <span className="text-2xl font-bold tracking-tight text-white leading-none">
+            Russebusser.no
+          </span>
+          <span className="text-xs text-primary font-medium tracking-widest uppercase mt-1">
+            Utleie av russebusser
+          </span>
         </a>
 
         {/* Desktop Nav */}
@@ -49,6 +67,23 @@ export default function Header() {
               {link.name}
             </a>
           ))}
+
+          {/* Desktop social icons */}
+          <div className="flex items-center gap-3 border-l border-white/15 pl-6">
+            {socialLinks.map(({ href, label, Icon, testId }) => (
+              <a
+                key={testId}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                data-testid={testId}
+                className="text-foreground/60 hover:text-accent transition-colors"
+              >
+                <Icon size={18} />
+              </a>
+            ))}
+          </div>
         </nav>
 
         {/* Mobile Menu Toggle */}
@@ -75,6 +110,24 @@ export default function Header() {
               {link.name}
             </a>
           ))}
+
+          {/* Mobile social icons */}
+          <div className="flex items-center gap-5 pt-2 border-t border-border px-2">
+            {socialLinks.map(({ href, label, Icon, testId }) => (
+              <a
+                key={testId}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                data-testid={`mobile-${testId}`}
+                className="flex items-center gap-2 text-foreground/60 hover:text-accent transition-colors text-sm"
+              >
+                <Icon size={18} />
+                <span>{label.replace("Besøk oss på ", "")}</span>
+              </a>
+            ))}
+          </div>
         </div>
       )}
     </header>
